@@ -1,4 +1,5 @@
 const express = require('express');
+const mongoose = require('mongoose');
 const Parcel = require('../models/Parcel');
 const Hub = require('../models/Hub');
 const Customer = require('../models/Customer');
@@ -116,7 +117,10 @@ router.patch('/:id/cancel', authGuard, authorize('customer'), async (req, res, n
 router.patch('/:id/status', authGuard, authorize('agent'), async (req, res, next) => {
   try {
     const { status: nextStatus } = req.body;
-    const parcel = await Parcel.findById(req.params.id);
+    const { id } = req.params;
+    const parcel = mongoose.isValidObjectId(id)
+      ? await Parcel.findById(id)
+      : await Parcel.findOne({ trackingId: id });
     if (!parcel) {
       return res.status(404).json({
         success: false,

@@ -16,26 +16,30 @@ export default function NavBar() {
   return (
     <header className="navbar">
       <div className="navbar-inner">
-        <Link to={token ? '/my-parcels' : '/'} className="brand">
+        <Link
+          to={token ? (role === 'agent' ? '/agent' : '/my-parcels') : '/'}
+          className="brand"
+        >
           <span className="brand-mark">SP</span>
           <span className="brand-text">SwiftParcel</span>
         </Link>
 
         <nav className="nav-links" aria-label="Main navigation">
           {token ? (
-            <>
-              <Link to="/book" className={isActive('/book')}>
-                Book Parcel
+            role === 'agent' ? (
+              <Link to="/agent" className={isActive('/agent')}>
+                Agent Panel
               </Link>
-              <Link to="/my-parcels" className={isActive('/my-parcels')}>
-                My Parcels
-              </Link>
-              {role === 'agent' && (
-                <Link to="/agent" className={isActive('/agent')}>
-                  Agent Panel
+            ) : (
+              <>
+                <Link to="/book" className={isActive('/book')}>
+                  Book Parcel
                 </Link>
-              )}
-            </>
+                <Link to="/my-parcels" className={isActive('/my-parcels')}>
+                  My Parcels
+                </Link>
+              </>
+            )
           ) : (
             <Link to="/" className={isActive('/')}>
               Sign In

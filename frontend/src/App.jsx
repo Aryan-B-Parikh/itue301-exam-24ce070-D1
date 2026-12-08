@@ -21,7 +21,7 @@ export default function App() {
               <Route
                 path="/book"
                 element={
-                  <ProtectedRoute>
+                  <ProtectedRoute allowedRoles={['customer']} redirectTo="/agent">
                     <BookParcelPage />
                   </ProtectedRoute>
                 }
@@ -29,7 +29,7 @@ export default function App() {
               <Route
                 path="/my-parcels"
                 element={
-                  <ProtectedRoute>
+                  <ProtectedRoute allowedRoles={['customer']} redirectTo="/agent">
                     <MyParcelsPage />
                   </ProtectedRoute>
                 }
@@ -37,7 +37,7 @@ export default function App() {
               <Route
                 path="/agent"
                 element={
-                  <ProtectedRoute allowedRoles={['agent']}>
+                  <ProtectedRoute allowedRoles={['agent']} redirectTo="/my-parcels">
                     <Suspense
                       fallback={
                         <div className="page-container">
